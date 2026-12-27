@@ -1,0 +1,8 @@
+# Build files go to D: (more free space, and a path without spaces for the Android tools).
+[build]
+target-dir = "D:/Android/target"
+jobs = 3
+
+# dx loses the backslashes of Windows paths with the standard Android linker script.
+[target.aarch64-linux-android]
+linker = "D:/Android/tools/linker/aarch64-linux-android-clang.cmd"

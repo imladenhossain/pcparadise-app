@@ -1,0 +1,11 @@
+<resources>
+    <!-- fitsSystemWindows keeps the app clear of the status bar, the navigation bar and the keyboard. -->
+    <style name="Base.AppTheme" parent="@style/Theme.AppCompat.Light.NoActionBar">
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/brand_black</item>
+    </style>
+    <style name="AppTheme" parent="Base.AppTheme" />
+</resources>

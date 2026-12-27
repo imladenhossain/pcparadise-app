@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["core", "app"]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2024"
+
+# Small and fast app file for the phone.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = false # build-android.sh does it: dx looks for its strip tool in the Visual Studio edition of Rust
+
+# Quicker test builds: no debug data for the libraries.
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package."*"]
+debug = false

@@ -1,0 +1,20 @@
+[package]
+name = "pcp-core"
+version.workspace = true
+edition.workspace = true
+description = "PC Paradise app: API, sign-in, cart, offline copy and search. No screens in here."
+
+[features]
+# HTTPS for the phone. Left out of the quick tests on the PC, which use a local http server.
+tls = ["reqwest/rustls-tls-webpki-roots"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "gzip"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { version = "0.3", features = ["Window", "Storage"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros", "time"] }
